@@ -1,0 +1,41 @@
+# VexaCore AI - Windows Compatible Requirements
+# Optimized for Windows installation without C compilation
+
+# Core FastAPI dependencies
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pydantic==2.5.0
+pydantic-settings==2.1.0
+
+# Database (SQLite for simplicity)
+sqlalchemy==2.0.23
+
+# Authentication and security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.6
+
+# HTTP client for AI API calls
+httpx==0.25.2
+aiohttp==3.9.1
+
+# Rate limiting
+slowapi==0.1.9
+
+# Environment and configuration
+python-dotenv==1.0.0
+
+# Logging and monitoring
+structlog==23.2.0
+
+# Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+
+# Development tools
+black==23.11.0
+isort==5.12.0
+flake8==6.1.0
+
+# Note: pandas, numpy, redis, celery, prometheus-client are excluded
+# as they require C compilation on Windows. Use alternatives if needed. 

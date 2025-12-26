@@ -1,0 +1,98 @@
+/**
+ * VexaCore AI - Main CSS File
+ * Tailwind CSS imports and custom styles
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles for the chat interface */
+@layer components {
+  .message-user {
+    @apply bg-blue-500 text-white ml-auto;
+  }
+  
+  .message-ai {
+    @apply bg-white border border-gray-200 mr-auto;
+  }
+  
+  .message-system {
+    @apply bg-gray-100 text-gray-600 text-center;
+  }
+  
+  .typing-indicator {
+    @apply flex space-x-1;
+  }
+  
+  .typing-dot {
+    @apply w-2 h-2 bg-gray-400 rounded-full animate-bounce;
+  }
+  
+  .file-upload-zone {
+    @apply border-2 border-dashed border-gray-300 rounded-lg p-4 text-center transition-colors;
+  }
+  
+  .file-upload-zone:hover {
+    @apply border-gray-400;
+  }
+  
+  .file-upload-zone.drag-over {
+    @apply border-blue-400 bg-blue-50;
+  }
+}
+
+/* Custom animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-enter {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Focus styles for accessibility */
+.focus-visible:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Loading spinner */
+.spinner {
+  border: 2px solid #f3f3f3;
+  border-top: 2px solid #3b82f6;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+} 
